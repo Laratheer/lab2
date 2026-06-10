@@ -1,0 +1,25 @@
+com.example.androidlabs
+color black
+color white
+drawable flag
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+id buttonDontCallMe
+id buttonNext
+id buttonThankYou
+id editTextName
+id textViewWelcome
+layout activity_main
+layout activity_name
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+string dont_call_me_that
+string enter_your_name
+string next
+string thank_you
+string welcome
+style Base_Theme_AndroidLabs
+style Theme_AndroidLabs
+xml backup_rules
+xml data_extraction_rules

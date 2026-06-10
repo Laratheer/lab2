@@ -1,0 +1,8 @@
+com.example.androidlabs.app-pngs-0 /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/build/generated/res/pngs/debug
+com.example.androidlabs.app-updated_navigation_xml-1 /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/build/generated/updated_navigation_xml/debug
+com.example.androidlabs.app-packageDebugResources-2 /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.example.androidlabs.app-packageDebugResources-3 /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.example.androidlabs.app-debug-4 /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.example.androidlabs.app-debug-5 /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/debug/res
+com.example.androidlabs.app-main-6 /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/res
+gradleHome-0 /Users/laras/.gradle

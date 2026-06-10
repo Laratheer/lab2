@@ -1,0 +1,98 @@
+[
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/drawable_ic_launcher_background.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-mdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/layout_activity_main.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-xxxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-hdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-hdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/xml_backup_rules.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/layout_activity_main_linear.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/layout/activity_main_linear.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/layout_activity_main_contraint.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/layout/activity_main_contraint.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/layout_activity_main_grid.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/layout/activity_main_grid.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-anydpi_ic_launcher_round.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-anydpi/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.example.androidlabs.app-debug-34:/layout_activity_name.xml.flat",
+        "source": "com.example.androidlabs.app-main-36:/layout/activity_name.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-xxxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/drawable-fr_flag.png.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/drawable-fr/flag.png"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-anydpi_ic_launcher.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-anydpi/ic_launcher.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/drawable_flag.png.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/drawable/flag.png"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-xxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.androidlabs.app-debug-34:/layout_activity_main.xml.flat",
+        "source": "com.example.androidlabs.app-main-36:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-xxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-xhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/xml_data_extraction_rules.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/xml/data_extraction_rules.xml"
+    }
+]
