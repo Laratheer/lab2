@@ -1,8 +1,10 @@
 <resources>
-    <string name="app_name">Lab3</string>
-    <string name="enter_your_name">Entrez votre nom</string>
-    <string name="next">Suivant</string>
-    <string name="welcome">Bienvenue!</string>
-    <string name="thank_you">Merci</string>
-    <string name="dont_call_me_that">Ne m\'appelle pas comme ça</string>
+    <string name="app_name">Ma liste de t&#226;ches</string>
+    <string name="type_here">Tapez ici</string>
+    <string name="urgent">Urgent</string>
+    <string name="add">Ajouter</string>
+    <string name="delete_title">Voulez-vous supprimer ceci ?</string>
+    <string name="delete_message">La ligne s&#233;lectionn&#233;e est :</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
 </resources>

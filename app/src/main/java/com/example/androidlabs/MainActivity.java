@@ -1,62 +1,59 @@
 package com.example.androidlabs;
 
-import android.content.Intent;
-import android.content.SharedPreferences;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import androidx.appcompat.app.AppCompatActivity;
+import android.widget.ListView;
+import android.widget.Switch;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final int REQUEST_CODE = 1;
-    private static final String PREFS_NAME = "MyPrefs";
-    private static final String KEY_NAME = "username";
-
-    EditText editTextName;
+    private List<TodoItem> todoList = new ArrayList<>();
+    private TodoAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        editTextName = findViewById(R.id.editTextName);
-        Button buttonNext = findViewById(R.id.buttonNext);
+        ListView listView = findViewById(R.id.listView);
+        EditText editTextTodo = findViewById(R.id.editTextTodo);
+        Switch switchUrgent = findViewById(R.id.switchUrgent);
+        Button buttonAdd = findViewById(R.id.buttonAdd);
 
-        // Load name from SharedPreferences
-        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        String savedName = prefs.getString(KEY_NAME, null);
-        if (savedName != null) {
-            editTextName.setText(savedName);
-        }
+        adapter = new TodoAdapter(this, todoList);
+        listView.setAdapter(adapter);
 
-        buttonNext.setOnClickListener(v -> {
-            String name = editTextName.getText().toString();
-            Intent intent = new Intent(MainActivity.this, NameActivity.class);
-            intent.putExtra("name", name);
-            startActivityForResult(intent, REQUEST_CODE);
-        });
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        // Save name to SharedPreferences
-        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putString(KEY_NAME, editTextName.getText().toString());
-        editor.apply();
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_CODE) {
-            if (resultCode == 1) {
-                // User is happy — close the app
-                finish();
+        buttonAdd.setOnClickListener(v -> {
+            String text = editTextTodo.getText().toString();
+            if (!text.trim().isEmpty()) {
+                boolean isUrgent = switchUrgent.isChecked();
+                todoList.add(new TodoItem(text, isUrgent));
+                editTextTodo.setText("");
+                switchUrgent.setChecked(false);
+                adapter.notifyDataSetChanged();
             }
-            // If resultCode == 0, do nothing — user stays on MainActivity to retype name
-        }
+        });
+
+        listView.setOnItemLongClickListener((parent, view, position, id) -> {
+            new AlertDialog.Builder(MainActivity.this)
+                    .setTitle(getString(R.string.delete_title))
+                    .setMessage(getString(R.string.delete_message) + " " + position)
+                    .setPositiveButton(getString(R.string.yes), (dialog, which) -> {
+                        todoList.remove(position);
+                        adapter.notifyDataSetChanged();
+                    })
+                    .setNegativeButton(getString(R.string.no), (dialog, which) -> {
+                        dialog.dismiss();
+                    })
+                    .show();
+            return true;
+        });
     }
 }

@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:2:1-28:12
-INJECTED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:2:1-28:12
-INJECTED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:2:1-28:12
-INJECTED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:2:1-28:12
+ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:2:1-25:12
+INJECTED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:2:1-25:12
+INJECTED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:2:1-25:12
+INJECTED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:2:1-25:12
 MERGED from [com.google.android.material:material:1.10.0] /Users/laras/.gradle/caches/9.4.1/transforms/e8de1f7a46eadb2e16a581f08a67fd5e/transformed/material-1.10.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/laras/.gradle/caches/9.4.1/transforms/8878feaa0c1966e0e1dd2e5fa2c34b5d/transformed/constraintlayout-2.1.4/AndroidManifest.xml:2:1-11:12
 MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /Users/laras/.gradle/caches/9.4.1/transforms/7366f8506c74b42ff17e3a285361e3ee/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:17:1-22:12
@@ -60,8 +60,8 @@ MERGED from [androidx.print:print:1.0.0] /Users/laras/.gradle/caches/9.4.1/trans
 	xmlns:android
 		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:2:11-69
 application
-ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:5:5-26:19
-INJECTED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:5:5-26:19
+ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:5:5-23:19
+INJECTED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:5:5-23:19
 MERGED from [com.google.android.material:material:1.10.0] /Users/laras/.gradle/caches/9.4.1/transforms/e8de1f7a46eadb2e16a581f08a67fd5e/transformed/material-1.10.0/AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.10.0] /Users/laras/.gradle/caches/9.4.1/transforms/e8de1f7a46eadb2e16a581f08a67fd5e/transformed/material-1.10.0/AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/laras/.gradle/caches/9.4.1/transforms/8878feaa0c1966e0e1dd2e5fa2c34b5d/transformed/constraintlayout-2.1.4/AndroidManifest.xml:9:5-20
@@ -98,28 +98,22 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/lara
 		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:13:9-49
 	android:dataExtractionRules
 		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:7:9-65
-activity#com.example.androidlabs.NameActivity
-ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:14:9-16:40
+activity#com.example.androidlabs.MainActivity
+ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:14:9-22:20
 	android:exported
-		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:16:13-37
+		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:16:13-36
 	android:name
 		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:15:13-41
-activity#com.example.androidlabs.MainActivity
-ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:17:9-25:20
-	android:exported
-		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:19:13-36
-	android:name
-		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:18:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:20:13-24:29
+ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:17:13-21:29
 action#android.intent.action.MAIN
-ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:21:17-69
+ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:18:17-69
 	android:name
-		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:21:25-66
+		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:18:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:23:17-77
+ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:20:17-77
 	android:name
-		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:23:27-74
+		ADDED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:20:27-74
 uses-sdk
 INJECTED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml
