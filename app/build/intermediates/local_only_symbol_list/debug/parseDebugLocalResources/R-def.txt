@@ -16,12 +16,8 @@ mipmap ic_launcher
 mipmap ic_launcher_round
 string add
 string app_name
-string delete_message
-string delete_title
-string no
 string type_here
 string urgent
-string yes
 style Base.Theme.AndroidLabs
 style Theme.AndroidLabs
 xml backup_rules

@@ -14,12 +14,8 @@ int mipmap ic_launcher 0x0
 int mipmap ic_launcher_round 0x0
 int string add 0x0
 int string app_name 0x0
-int string delete_message 0x0
-int string delete_title 0x0
-int string no 0x0
 int string type_here 0x0
 int string urgent 0x0
-int string yes 0x0
 int style Base_Theme_AndroidLabs 0x0
 int style Theme_AndroidLabs 0x0
 int xml backup_rules 0x0

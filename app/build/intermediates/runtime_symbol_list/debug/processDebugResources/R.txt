@@ -3777,8 +3777,6 @@ int string character_counter_content_description 0x7f0f0025
 int string character_counter_overflowed_content_description 0x7f0f0026
 int string character_counter_pattern 0x7f0f0027
 int string clear_text_end_icon_content_description 0x7f0f0028
-int string delete_message 0x7f0f0029
-int string delete_title 0x7f0f002a
 int string error_a11y_label 0x7f0f002b
 int string error_icon_content_description 0x7f0f002c
 int string exposed_dropdown_menu_content_description 0x7f0f002d
@@ -3887,7 +3885,6 @@ int string mtrl_switch_track_decoration_path 0x7f0f0093
 int string mtrl_switch_track_path 0x7f0f0094
 int string mtrl_timepicker_cancel 0x7f0f0095
 int string mtrl_timepicker_confirm 0x7f0f0096
-int string no 0x7f0f0097
 int string password_toggle_content_description 0x7f0f0098
 int string path_password_eye 0x7f0f0099
 int string path_password_eye_mask_strike_through 0x7f0f009a
@@ -3902,7 +3899,6 @@ int string side_sheet_behavior 0x7f0f00a2
 int string status_bar_notification_info_overflow 0x7f0f00a3
 int string type_here 0x7f0f00a4
 int string urgent 0x7f0f00a5
-int string yes 0x7f0f00a6
 int style AlertDialog_AppCompat 0x7f100000
 int style AlertDialog_AppCompat_Light 0x7f100001
 int style Animation_AppCompat_Dialog 0x7f100002
