@@ -7,8 +7,7 @@
     <string name="type_here">Type here...</string>
     <string name="urgent">Urgent</string>
     <style name="Base.Theme.AndroidLabs" parent="Theme.Material3.DayNight.NoActionBar">
-        
-        
+
     </style>
     <style name="Theme.AndroidLabs" parent="Base.Theme.AndroidLabs"/>
 </resources>

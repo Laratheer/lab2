@@ -24,12 +24,12 @@
         "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-hdpi/ic_launcher.webp"
     },
     {
-        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-hdpi_ic_launcher_round.webp.flat",
-        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-hdpi/ic_launcher_round.webp"
-    },
-    {
         "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/xml_backup_rules.xml.flat",
         "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-hdpi/ic_launcher_round.webp"
     },
     {
         "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/layout_activity_main_linear.xml.flat",

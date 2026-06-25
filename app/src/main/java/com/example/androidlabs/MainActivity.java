@@ -1,148 +1,114 @@
 package com.example.androidlabs;
 
-import android.content.ContentValues;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.ListView;
-import android.widget.Switch;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
 import androidx.appcompat.app.AppCompatActivity;
-import java.util.ArrayList;
+import org.json.JSONObject;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 public class MainActivity extends AppCompatActivity {
 
-    private ArrayList<String> todoList;
-    private ArrayAdapter<String> adapter;
-    private EditText editTextTodo;
-    private Switch switchUrgent;
-    private ListView listView;
-    private TodoDatabaseHelper dbHelper;
-    private SQLiteDatabase db;
+    ImageView catImageView;
+    ProgressBar progressBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        editTextTodo = findViewById(R.id.editTextTodo);
-        switchUrgent = findViewById(R.id.switchUrgent);
-        listView = findViewById(R.id.listView);
-        Button buttonAdd = findViewById(R.id.buttonAdd);
+        catImageView = findViewById(R.id.catImageView);
+        progressBar = findViewById(R.id.progressBar);
 
-        todoList = new ArrayList<>();
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, todoList);
-        listView.setAdapter(adapter);
+        new CatImages().execute();
+    }
 
-        dbHelper = new TodoDatabaseHelper(this);
-        db = dbHelper.getWritableDatabase();
+    class CatImages extends AsyncTask<String, Integer, String> {
 
-        loadTodosFromDatabase();
+        Bitmap currentBitmap;
 
-        buttonAdd.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String todoText = editTextTodo.getText().toString().trim();
-                String urgency = switchUrgent.isChecked() ? "Urgent" : "Not Urgent";
+        @Override
+        protected String doInBackground(String... params) {
+            while (true) {
+                try {
 
-                if (!todoText.isEmpty()) {
-                    addTodoToDatabase(todoText, urgency);
-                    todoList.add(todoText + " [" + urgency + "]");
-                    adapter.notifyDataSetChanged();
-                    editTextTodo.setText("");
+                    URL jsonUrl = new URL("https://cataas.com/cat?json=true");
+                    HttpURLConnection jsonConn = (HttpURLConnection) jsonUrl.openConnection();
+                    jsonConn.setConnectTimeout(5000);
+                    jsonConn.setReadTimeout(5000);
+                    jsonConn.setRequestMethod("GET");
+                    InputStream jsonStream = jsonConn.getInputStream();
+                    String jsonText = new String(jsonStream.readAllBytes());
+                    jsonConn.disconnect();
+                    Log.d("CatImages", "JSON response: " + jsonText);
+
+                    JSONObject jsonObject = new JSONObject(jsonText);
+                    String catId = jsonObject.getString("id");
+                    String catUrl = jsonObject.getString("url"); // already full URL
+
+                    File catFile = new File(getFilesDir(), catId + ".jpg");
+
+
+                    if (catFile.exists()) {
+                        Log.d("CatImages", "Loading from cache: " + catId);
+                        FileInputStream fis = new FileInputStream(catFile);
+                        currentBitmap = BitmapFactory.decodeStream(fis);
+                        fis.close();
+                    } else {
+                        Log.d("CatImages", "Downloading: " + catUrl);
+                        URL imageUrl = new URL(catUrl);
+                        HttpURLConnection imageConn = (HttpURLConnection) imageUrl.openConnection();
+                        imageConn.setConnectTimeout(5000);
+                        imageConn.setReadTimeout(5000);
+                        InputStream imageStream = imageConn.getInputStream();
+                        currentBitmap = BitmapFactory.decodeStream(imageStream);
+                        imageConn.disconnect();
+
+                        if (currentBitmap != null) {
+                            FileOutputStream fos = new FileOutputStream(catFile);
+                            currentBitmap.compress(Bitmap.CompressFormat.JPEG, 100, fos);
+                            fos.close();
+                            Log.d("CatImages", "Saved to cache: " + catId);
+                        }
+                    }
+
+
+                    publishProgress(-1);
+
+
+                    for (int i = 0; i <= 100; i++) {
+                        publishProgress(i);
+                        Thread.sleep(30);
+                    }
+
+                } catch (Exception e) {
+                    Log.e("CatImages", "EXCEPTION: " + e.getMessage(), e);
+                    try { Thread.sleep(2000); } catch (Exception ignored) {}
                 }
             }
-        });
+        }
 
-        listView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
-            @Override
-            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-                String item = todoList.get(position);
-                deleteTodoFromDatabase(item);
-                todoList.remove(position);
-                adapter.notifyDataSetChanged();
-                return true;
+        @Override
+        protected void onProgressUpdate(Integer... values) {
+            if (values[0] == -1) {
+
+                if (currentBitmap != null) {
+                    catImageView.setImageBitmap(currentBitmap);
+                    Log.d("CatImages", "Image set on ImageView");
+                }
+                progressBar.setProgress(0);
+            } else {
+                progressBar.setProgress(values[0]);
             }
-        });
-    }
-
-    private void loadTodosFromDatabase() {
-        Cursor cursor = db.query(
-                TodoDatabaseHelper.TABLE_NAME,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null
-        );
-
-        printCursor(cursor);
-
-        todoList.clear();
-        while (cursor.moveToNext()) {
-            String text = cursor.getString(cursor.getColumnIndexOrThrow(TodoDatabaseHelper.COLUMN_TODO));
-            String urgency = cursor.getString(cursor.getColumnIndexOrThrow(TodoDatabaseHelper.COLUMN_URGENCY));
-            todoList.add(text + " [" + urgency + "]");
         }
-
-        cursor.close();
-        adapter.notifyDataSetChanged();
-    }
-
-    private void addTodoToDatabase(String todoText, String urgency) {
-        ContentValues values = new ContentValues();
-        values.put(TodoDatabaseHelper.COLUMN_TODO, todoText);
-        values.put(TodoDatabaseHelper.COLUMN_URGENCY, urgency);
-        db.insert(TodoDatabaseHelper.TABLE_NAME, null, values);
-    }
-
-    private void deleteTodoFromDatabase(String item) {
-        int bracketIndex = item.lastIndexOf(" [");
-        if (bracketIndex != -1) {
-            String todoText = item.substring(0, bracketIndex);
-            db.delete(
-                    TodoDatabaseHelper.TABLE_NAME,
-                    TodoDatabaseHelper.COLUMN_TODO + " = ?",
-                    new String[]{todoText}
-            );
-        }
-    }
-
-    private void printCursor(Cursor cursor) {
-        Log.d("DB_DEBUG", "Database version: " + db.getVersion());
-        Log.d("DB_DEBUG", "Number of columns: " + cursor.getColumnCount());
-
-        String[] columnNames = cursor.getColumnNames();
-        Log.d("DB_DEBUG", "Column names:");
-        for (String name : columnNames) {
-            Log.d("DB_DEBUG", "  " + name);
-        }
-
-        Log.d("DB_DEBUG", "Number of rows: " + cursor.getCount());
-
-        cursor.moveToFirst();
-        while (!cursor.isAfterLast()) {
-            StringBuilder row = new StringBuilder("Row: ");
-            for (int i = 0; i < cursor.getColumnCount(); i++) {
-                row.append(cursor.getString(i)).append(" | ");
-            }
-            Log.d("DB_DEBUG", row.toString());
-            cursor.moveToNext();
-        }
-
-        cursor.moveToFirst();
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        db.close();
-        dbHelper.close();
     }
 }

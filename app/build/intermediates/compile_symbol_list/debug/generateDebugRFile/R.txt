@@ -3,13 +3,9 @@ int color white 0x0
 int drawable flag 0x0
 int drawable ic_launcher_background 0x0
 int drawable ic_launcher_foreground 0x0
-int id buttonAdd 0x0
-int id editTextTodo 0x0
-int id listView 0x0
-int id switchUrgent 0x0
-int id textViewTodo 0x0
+int id catImageView 0x0
+int id progressBar 0x0
 int layout activity_main 0x0
-int layout list_item 0x0
 int mipmap ic_launcher 0x0
 int mipmap ic_launcher_round 0x0
 int string add 0x0

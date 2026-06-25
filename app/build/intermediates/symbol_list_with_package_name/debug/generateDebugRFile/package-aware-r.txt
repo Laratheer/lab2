@@ -4,13 +4,9 @@ color white
 drawable flag
 drawable ic_launcher_background
 drawable ic_launcher_foreground
-id buttonAdd
-id editTextTodo
-id listView
-id switchUrgent
-id textViewTodo
+id catImageView
+id progressBar
 layout activity_main
-layout list_item
 mipmap ic_launcher
 mipmap ic_launcher_round
 string add
