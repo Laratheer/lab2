@@ -4,6 +4,10 @@
         "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/drawable/ic_launcher_background.xml"
     },
     {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/layout_fragment_details.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/layout/fragment_details.xml"
+    },
+    {
         "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-mdpi_ic_launcher_round.webp.flat",
         "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-mdpi/ic_launcher_round.webp"
     },
@@ -18,6 +22,10 @@
     {
         "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
         "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-xxxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.androidlabs.app-debug-34:/layout_activity_empty.xml.flat",
+        "source": "com.example.androidlabs.app-main-36:/layout/activity_empty.xml"
     },
     {
         "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-hdpi_ic_launcher.webp.flat",
@@ -52,6 +60,10 @@
         "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/layout/list_item.xml"
     },
     {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/layout_activity_empty.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/layout/activity_empty.xml"
+    },
+    {
         "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-xxxhdpi_ic_launcher.webp.flat",
         "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-xxxhdpi/ic_launcher.webp"
     },
@@ -76,12 +88,12 @@
         "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/mipmap-xxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.androidlabs.app-debug-34:/layout_activity_main.xml.flat",
-        "source": "com.example.androidlabs.app-main-36:/layout/activity_main.xml"
-    },
-    {
         "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/layout_activity_name.xml.flat",
         "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/layout/activity_name.xml"
+    },
+    {
+        "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/layout-sw720dp_activity_main.xml.flat",
+        "source": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-main-36:/layout-sw720dp/activity_main.xml"
     },
     {
         "merged": "/Users/laras/.gradle/daemon/9.4.1/com.example.androidlabs.app-debug-34:/mipmap-xxhdpi_ic_launcher.webp.flat",

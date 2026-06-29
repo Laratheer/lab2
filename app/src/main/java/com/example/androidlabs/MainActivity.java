@@ -1,114 +1,125 @@
 package com.example.androidlabs;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.content.Intent;
 import android.os.AsyncTask;
 import android.os.Bundle;
-import android.util.Log;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.ListView;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+import org.json.JSONArray;
 import org.json.JSONObject;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
 
-    ImageView catImageView;
-    ProgressBar progressBar;
+    ListView listView;
+    ArrayList<JSONObject> characters = new ArrayList<>();
+    CharacterAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        catImageView = findViewById(R.id.catImageView);
-        progressBar = findViewById(R.id.progressBar);
+        listView = findViewById(R.id.listView);
+        adapter = new CharacterAdapter();
+        listView.setAdapter(adapter);
 
-        new CatImages().execute();
+        new FetchCharacters().execute();
+
+        listView.setOnItemClickListener((parent, view, position, id) -> {
+            try {
+                JSONObject character = characters.get(position);
+
+                Bundle bundle = new Bundle();
+                bundle.putString("name",       character.getString("name"));
+                bundle.putString("height",     character.getString("height"));
+                bundle.putString("mass",       character.getString("mass"));
+                bundle.putString("birth_year", character.getString("birth_year"));
+                bundle.putString("eye_color",  character.getString("eye_color"));
+                bundle.putString("gender",     character.getString("gender"));
+
+                // If fragmentContainer exists we are on a tablet, otherwise phone
+                View fragmentContainer = findViewById(R.id.fragmentContainer);
+
+                if (fragmentContainer == null) {
+                    // PHONE: open EmptyActivity
+                    Intent intent = new Intent(this, EmptyActivity.class);
+                    intent.putExtras(bundle);
+                    startActivity(intent);
+                } else {
+                    // TABLET: load fragment directly beside the list
+                    DetailsFragment fragment = new DetailsFragment();
+                    fragment.setArguments(bundle);
+                    FragmentManager fm = getSupportFragmentManager();
+                    FragmentTransaction ft = fm.beginTransaction();
+                    ft.replace(R.id.fragmentContainer, fragment);
+                    ft.commit();
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
     }
 
-    class CatImages extends AsyncTask<String, Integer, String> {
-
-        Bitmap currentBitmap;
+    class FetchCharacters extends AsyncTask<Void, Void, Void> {
 
         @Override
-        protected String doInBackground(String... params) {
-            while (true) {
-                try {
+        protected Void doInBackground(Void... voids) {
+            try {
+                URL url = new URL("https://swapi.dev/api/people/?format=json");
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("GET");
+                InputStream stream = conn.getInputStream();
+                String responseText = new String(stream.readAllBytes());
+                conn.disconnect();
 
-                    URL jsonUrl = new URL("https://cataas.com/cat?json=true");
-                    HttpURLConnection jsonConn = (HttpURLConnection) jsonUrl.openConnection();
-                    jsonConn.setConnectTimeout(5000);
-                    jsonConn.setReadTimeout(5000);
-                    jsonConn.setRequestMethod("GET");
-                    InputStream jsonStream = jsonConn.getInputStream();
-                    String jsonText = new String(jsonStream.readAllBytes());
-                    jsonConn.disconnect();
-                    Log.d("CatImages", "JSON response: " + jsonText);
-
-                    JSONObject jsonObject = new JSONObject(jsonText);
-                    String catId = jsonObject.getString("id");
-                    String catUrl = jsonObject.getString("url"); // already full URL
-
-                    File catFile = new File(getFilesDir(), catId + ".jpg");
-
-
-                    if (catFile.exists()) {
-                        Log.d("CatImages", "Loading from cache: " + catId);
-                        FileInputStream fis = new FileInputStream(catFile);
-                        currentBitmap = BitmapFactory.decodeStream(fis);
-                        fis.close();
-                    } else {
-                        Log.d("CatImages", "Downloading: " + catUrl);
-                        URL imageUrl = new URL(catUrl);
-                        HttpURLConnection imageConn = (HttpURLConnection) imageUrl.openConnection();
-                        imageConn.setConnectTimeout(5000);
-                        imageConn.setReadTimeout(5000);
-                        InputStream imageStream = imageConn.getInputStream();
-                        currentBitmap = BitmapFactory.decodeStream(imageStream);
-                        imageConn.disconnect();
-
-                        if (currentBitmap != null) {
-                            FileOutputStream fos = new FileOutputStream(catFile);
-                            currentBitmap.compress(Bitmap.CompressFormat.JPEG, 100, fos);
-                            fos.close();
-                            Log.d("CatImages", "Saved to cache: " + catId);
-                        }
-                    }
-
-
-                    publishProgress(-1);
-
-
-                    for (int i = 0; i <= 100; i++) {
-                        publishProgress(i);
-                        Thread.sleep(30);
-                    }
-
-                } catch (Exception e) {
-                    Log.e("CatImages", "EXCEPTION: " + e.getMessage(), e);
-                    try { Thread.sleep(2000); } catch (Exception ignored) {}
+                JSONArray results = new JSONObject(responseText).getJSONArray("results");
+                for (int i = 0; i < results.length(); i++) {
+                    characters.add(results.getJSONObject(i));
                 }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
+            return null;
         }
 
         @Override
-        protected void onProgressUpdate(Integer... values) {
-            if (values[0] == -1) {
+        protected void onPostExecute(Void unused) {
+            adapter.notifyDataSetChanged();
+        }
+    }
 
-                if (currentBitmap != null) {
-                    catImageView.setImageBitmap(currentBitmap);
-                    Log.d("CatImages", "Image set on ImageView");
-                }
-                progressBar.setProgress(0);
-            } else {
-                progressBar.setProgress(values[0]);
+    class CharacterAdapter extends BaseAdapter {
+
+        @Override
+        public int getCount() { return characters.size(); }
+
+        @Override
+        public Object getItem(int position) { return characters.get(position); }
+
+        @Override
+        public long getItemId(int position) { return position; }
+
+        @Override
+        public View getView(int position, View convertView, ViewGroup parent) {
+            TextView tv = new TextView(MainActivity.this);
+            tv.setTextSize(20);
+            tv.setPadding(16, 16, 16, 16);
+            try {
+                tv.setText(characters.get(position).getString("name"));
+            } catch (Exception e) {
+                tv.setText("Unknown");
             }
+            return tv;
         }
     }
 }
