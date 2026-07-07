@@ -1,7 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="Base.Theme.AndroidLabs" parent="Theme.Material3.DayNight">
-
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
     </style>
 
     <style name="Theme.AndroidLabs" parent="Base.Theme.AndroidLabs" />

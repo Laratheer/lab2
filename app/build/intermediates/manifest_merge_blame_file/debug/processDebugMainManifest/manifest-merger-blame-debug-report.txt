@@ -27,7 +27,7 @@
 17-->[androidx.core:core:1.9.0] /Users/laras/.gradle/caches/9.4.1/transforms/4d328914af1a7dbdfe2d1a145ea97aec/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
 18
 19    <application
-19-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:7:5-28:19
+19-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:7:5-30:19
 20        android:allowBackup="true"
 20-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:8:9-35
 21        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
@@ -51,28 +51,28 @@
 31        android:theme="@style/Theme.AndroidLabs" >
 31-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:15:9-49
 32        <activity
-32-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:16:9-18:40
-33            android:name="com.example.androidlabs.EmptyActivity"
-33-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:17:13-42
-34            android:exported="false" />
-34-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:18:13-37
-35        <activity
-35-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:19:9-27:20
-36            android:name="com.example.androidlabs.MainActivity"
-36-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:20:13-41
-37            android:exported="true" >
-37-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:21:13-36
-38            <intent-filter>
-38-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:22:13-26:29
-39                <action android:name="android.intent.action.MAIN" />
-39-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:23:17-69
-39-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:23:25-66
-40
-41                <category android:name="android.intent.category.LAUNCHER" />
-41-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:25:17-77
-41-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:25:27-74
-42            </intent-filter>
-43        </activity>
+32-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:17:9-24:20
+33            android:name="com.example.androidlabs.MainActivity"
+33-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:18:13-41
+34            android:exported="true" >
+34-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:19:13-36
+35            <intent-filter>
+35-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:20:13-23:29
+36                <action android:name="android.intent.action.MAIN" />
+36-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:21:17-69
+36-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:21:25-66
+37
+38                <category android:name="android.intent.category.LAUNCHER" />
+38-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:22:17-77
+38-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:22:27-74
+39            </intent-filter>
+40        </activity>
+41        <activity
+41-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:26:9-28:40
+42            android:name="com.example.androidlabs.DadJoke"
+42-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:27:13-36
+43            android:exported="false" />
+43-->/Users/laras/Desktop/School/Mobile Grapghical/Extras/app/src/main/AndroidManifest.xml:28:13-37
 44
 45        <provider
 45-->[androidx.emoji2:emoji2:1.2.0] /Users/laras/.gradle/caches/9.4.1/transforms/c12832c1f4070d10f3864fdbb89c571e/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20

@@ -2,10 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <string name="app_name">Star Wars Encyclopedia</string>
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="app_name">Dad Jokes</string>
+    <string name="nav_close">Close navigation drawer</string>
+    <string name="nav_open">Open navigation drawer</string>
     <style name="Base.Theme.AndroidLabs" parent="Theme.Material3.DayNight">
-
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
     </style>
     <style name="Theme.AndroidLabs" parent="Base.Theme.AndroidLabs"/>
 </resources>
